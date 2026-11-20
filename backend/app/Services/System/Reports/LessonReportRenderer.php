@@ -4,6 +4,7 @@ namespace App\Services\System\Reports;
 
 use App\Models\System\Lesson;
 use App\Services\System\WhatsAppDispatcher;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Spatie\Browsershot\Browsershot;
@@ -89,6 +90,10 @@ class LessonReportRenderer
         }
         if ($args = $config['chromium_arguments']) {
             $shot->addChromiumArguments($args);
+        }
+        if ($home = $config['home'] ?? null) {
+            File::ensureDirectoryExists($home, 0700);
+            $shot->setEnvironmentOptions(['HOME' => $home]);
         }
         foreach (['node_binary' => 'setNodeBinary', 'npm_binary' => 'setNpmBinary', 'chrome_path' => 'setChromePath', 'node_module_path' => 'setNodeModulePath'] as $key => $setter) {
             if ($config[$key]) {
