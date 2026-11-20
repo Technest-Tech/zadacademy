@@ -37,9 +37,10 @@ return [
         'chrome_path'      => env('BROWSERSHOT_CHROME_PATH'),
         'node_module_path' => env('BROWSERSHOT_NODE_MODULE_PATH'),
 
-        // Chrome needs a writable HOME for its crash-report database. PHP-FPM
-        // sets HOME to www-data's /var/www, which it can't write, and Chrome
-        // then dies at launch ("chrome_crashpad_handler: --database is required").
+        // Chrome needs a writable config dir for its crash-report database. PHP-FPM
+        // sets HOME to www-data's /var/www, which it can't write, and Chrome then
+        // dies at launch ("chrome_crashpad_handler: --database is required"). The
+        // renderer points HOME and the XDG dirs here.
         'home' => env('BROWSERSHOT_HOME', storage_path('framework/browsershot')),
 
         'timeout' => (int) env('BROWSERSHOT_TIMEOUT', 60),
