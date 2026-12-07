@@ -363,6 +363,8 @@ export const en = {
     bookNow: 'Book now',
     whyChooseMe: 'Why choose me?',
     viewAll: 'View all →',
+    pauseReviews: 'Pause the reviews',
+    playReviews: 'Play the reviews',
   },
 
   countryPage: {

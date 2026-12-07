@@ -361,6 +361,8 @@ export const fr: Messages = {
     bookNow: 'Réserver',
     whyChooseMe: 'Pourquoi me choisir ?',
     viewAll: 'Voir tout →',
+    pauseReviews: 'Mettre les avis en pause',
+    playReviews: 'Faire défiler les avis',
   },
 
   countryPage: {
