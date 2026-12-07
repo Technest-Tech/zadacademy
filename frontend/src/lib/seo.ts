@@ -38,6 +38,10 @@ export function buildMetadata({
 }: BuildMetadataArgs): Metadata {
   const url = localeUrl(path, locale)
   const ogImage = image ?? `${siteConfig.url}/og-default.jpg`
+  // Social cards bypass the root layout's `%s | Zad Academy` template, so brand them
+  // here, or a shared link shows the page name with no academy on it. A title
+  // that already carries the name is left alone, so it is never printed twice.
+  const socialTitle = title.includes(siteConfig.name) ? title : `${title} | ${siteConfig.name}`
 
   return {
     // Most page titles already end in "| Zad Academy"; letting the root layout's
@@ -58,7 +62,7 @@ export function buildMetadata({
       }),
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url,
       type,
@@ -76,7 +80,7 @@ export function buildMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: socialTitle,
       description,
       images: [ogImage],
     },
