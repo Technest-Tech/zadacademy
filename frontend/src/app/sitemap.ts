@@ -22,6 +22,7 @@ const entries: Entry[] = [
   { path: '/courses', lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
   { path: '/pricing', lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
   { path: '/contact', lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/join-us', lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
   { path: '/faq', lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
   { path: '/blog', lastModified: now, changeFrequency: 'daily', priority: 0.6 },
   ...['/legal-notice', '/privacy', '/terms'].map((path) => ({

@@ -37,7 +37,7 @@ function isAppHost(host: string) {
 
 const MARKETING_PATHS = [
   '/courses', '/pricing', '/faq', '/contact', '/blog', '/countries',
-  '/privacy', '/terms', '/legal-notice',
+  '/privacy', '/terms', '/legal-notice', '/join-us',
 ]
 
 const SYSTEM_PATHS = [

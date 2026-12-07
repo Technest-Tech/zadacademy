@@ -66,6 +66,7 @@ export const footerNav: Record<'courses' | 'company' | 'legal', FooterGroup> = {
       { labelKey: 'footer.faq', href: '/faq' },
       { labelKey: 'footer.blog', href: '/blog' },
       { labelKey: 'footer.contact', href: '/contact' },
+      { labelKey: 'footer.joinUs', href: '/join-us' },
     ],
   },
   legal: {
