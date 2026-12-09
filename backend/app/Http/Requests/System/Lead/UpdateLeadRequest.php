@@ -2,7 +2,10 @@
 
 namespace App\Http\Requests\System\Lead;
 
+use App\Support\System\LeadPaymentMethods;
+use App\Support\System\LeadSources;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateLeadRequest extends FormRequest
 {
@@ -22,7 +25,9 @@ class UpdateLeadRequest extends FormRequest
             'country'                => 'sometimes|nullable|string|size:2',
             'city'                   => 'sometimes|nullable|string|max:100',
             'course_interest_id'     => 'sometimes|nullable|exists:courses,id',
-            'source'                 => 'sometimes|nullable|in:google_ads,facebook_ads,instagram_ads,whatsapp_direct,student_referral,website_form,manual_entry',
+            // One of the sources configured in Settings, or one the code writes itself. A lead keeps
+            // the source it was saved with even after it is removed from the list.
+            'source'                 => ['sometimes', 'nullable', 'string', Rule::in(LeadSources::allowedIds($this->route('lead')?->source))],
             'source_detail'          => 'sometimes|nullable|string|max:200',
             'platform'               => 'sometimes|nullable|in:website,facebook,instagram,youtube,whatsapp,tiktok,other',
             'platform_url'           => 'sometimes|nullable|url|max:500',
@@ -31,7 +36,11 @@ class UpdateLeadRequest extends FormRequest
             'package_hours'          => 'sometimes|nullable|integer|min:1',
             'subscription_price'     => 'sometimes|nullable|numeric|min:0',
             'currency'               => 'sometimes|nullable|string|size:3',
-            'payment_method'         => 'sometimes|nullable|in:none,card,cash,bank_transfer',
+            // One of the methods configured in Settings. A lead keeps the method it was saved
+            // with even after that method is removed from the list, so it can still be re-saved.
+            'payment_method'         => ['sometimes', 'nullable', 'string', Rule::in(array_filter([
+                ...LeadPaymentMethods::ids(), LeadPaymentMethods::NONE, $this->route('lead')?->payment_method,
+            ]))],
             'notes'                  => 'sometimes|nullable|string|max:5000',
             'rejection_reason'       => 'sometimes|nullable|in:price,schedule,not_interested,no_response,other',
             'lost_reason'            => 'sometimes|nullable|in:price,schedule,teacher,no_response,personal,quality,other',

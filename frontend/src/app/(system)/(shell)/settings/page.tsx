@@ -1,8 +1,9 @@
 'use client'
 import { useState } from 'react'
-import { SlidersHorizontal, BookOpen, Building2, Layers, ClipboardCheck } from 'lucide-react'
+import { SlidersHorizontal, BookOpen, Building2, Layers, ClipboardCheck, CreditCard, Megaphone } from 'lucide-react'
 import { SubjectsSection } from '@/components/system/settings/SubjectsSection'
 import { SectionsSection } from '@/components/system/settings/SectionsSection'
+import { LeadOptionsSection } from '@/components/system/settings/LeadOptionsSection'
 import { GeneralSettingsSection } from '@/components/system/settings/GeneralSettingsSection'
 import { LessonEvaluationsSection } from '@/components/system/settings/LessonEvaluationsSection'
 import { TeacherSettings } from '@/components/system/teacher/TeacherSettings'
@@ -16,6 +17,8 @@ const CARD = 'rgb(var(--surface-card, 255 255 255))'
 const TABS = [
   { id: 'subjects', labelKey: 'settings.tabs.subjects', hintKey: 'settings.tabs.subjectsHint', icon: BookOpen },
   { id: 'sections', labelKey: 'settings.tabs.sections', hintKey: 'settings.tabs.sectionsHint', icon: Layers },
+  { id: 'paymentMethods', labelKey: 'settings.tabs.paymentMethods', hintKey: 'settings.tabs.paymentMethodsHint', icon: CreditCard },
+  { id: 'leadSources', labelKey: 'settings.tabs.leadSources', hintKey: 'settings.tabs.leadSourcesHint', icon: Megaphone },
   { id: 'evaluations', labelKey: 'settings.tabs.evaluations', hintKey: 'settings.tabs.evaluationsHint', icon: ClipboardCheck },
   { id: 'general', labelKey: 'settings.tabs.general', hintKey: 'settings.tabs.generalHint', icon: Building2 },
 ] as const
@@ -100,6 +103,8 @@ export default function SettingsPage() {
         <div className="min-w-0">
           {tab === 'subjects' && <SubjectsSection />}
           {tab === 'sections' && <SectionsSection />}
+          {tab === 'paymentMethods' && <LeadOptionsSection key="paymentMethods" kind="paymentMethods" />}
+          {tab === 'leadSources' && <LeadOptionsSection key="leadSources" kind="leadSources" />}
           {tab === 'evaluations' && <LessonEvaluationsSection />}
           {tab === 'general' && <GeneralSettingsSection />}
         </div>
