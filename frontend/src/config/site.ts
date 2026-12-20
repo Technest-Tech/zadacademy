@@ -12,8 +12,8 @@ export const siteConfig = {
     'Assalamu alaikum, je souhaiterais en savoir plus sur vos cours de Coran.',
   address: 'Online — Serving students worldwide',
   social: {
-    facebook: 'https://www.facebook.com/profile.php?id=61591750688347',
-    instagram: 'https://www.instagram.com/zadacademiq414/',
+    facebook: 'https://www.facebook.com/profile.php?id=61597238222736',
+    instagram: 'https://www.instagram.com/zadacademiq/',
     youtube: '',
     twitter: '',
   },
